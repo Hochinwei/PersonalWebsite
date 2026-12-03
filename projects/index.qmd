@@ -3,27 +3,19 @@ pagetitle: "Projects — Ho Chin Wei"
 description-meta: "Reproducible analysis write-ups rendered straight from R."
 toc: false
 listing:
-  - id: linkedin
+  - id: projects-grid
     max-description-length: 500
-    image-height: 168px
+    image-height: 180px
     fields: [image, title, description, categories]
     contents:
-      - LinkedIn_games
+      - padai_tracker/index.qmd
+      - bayesian_analysis/Bayesian_simulation_workflow.qmd
+      - LinkedIn_games/Tango_analysis_n.qmd
     type: grid
     grid-columns: 2
     grid-item-border: false
     categories: false
-
-  - id: bayesian
-    max-description-length: 500
-    image-height: 168px
-    fields: [image, title, description, categories]
-    contents:
-      - bayesian_analysis
-    type: grid
-    grid-columns: 2
-    grid-item-border: false
-    categories: false
+    sort: false
 ---
 
 ::: {.pagehead}
@@ -34,8 +26,5 @@ listing:
 [Reproducible write-ups, rendered straight from R. Each one is a working document: the code is on the page, and the plots are the output of running it.]{.lede}
 :::
 
-::: {#linkedin}
-:::
-
-::: {#bayesian}
+::: {#projects-grid}
 :::

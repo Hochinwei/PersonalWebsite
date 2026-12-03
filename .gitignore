@@ -1,16 +1,25 @@
 .Rproj.user
+**/.Rproj.user
 .Rhistory
+**/.Rhistory
 .RData
+**/.RData
 .Ruserdata
-
-/.quarto/
 .Rdata
 .httr-oauth
 .DS_Store
-.quarto
+**/desktop.ini
+
+/.quarto/
+.quarto/
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
 
 # personal CV source (contains phone/email) - never publish to this public repo
 CW_CV_UK_PhD.pdf
 **/*.quarto_ipynb
 
 .claude
+.claude/

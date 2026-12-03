@@ -256,15 +256,4 @@ if __name__ == "__main__":
     ]
     tidy_df[schema_cols].to_csv(out_dir / "padai_tidy_full.csv", index=False)
 
-    # 2. Export a curated subset for fast client-side OJS execution on GitHub Pages
-    # Includes Summary Trust (Table 1), Likert Trust Distributions (Tables 3-12),
-    # Data Attitudes (Table 22), AI Awareness (Table 82), and AI Impact (Table 84)
-    core_tables = [
-        "Table 1", "Table 2", "Table 3", "Table 4", "Table 5",
-        "Table 6", "Table 7", "Table 8", "Table 9", "Table 10",
-        "Table 11", "Table 12", "Table 22", "Table 82", "Table 84", "Table 145"
-    ]
-    dashboard_df = tidy_df[tidy_df["Table_Name"].isin(core_tables)].copy()
-    dashboard_df.to_csv(out_dir / "padai_dashboard.csv", index=False)
-
     print(f"[ETL] Complete! Extracted {len(tidy_df):,} tidy rows across {tidy_df['Table_Name'].nunique()} tables.")

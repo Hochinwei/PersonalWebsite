@@ -21,7 +21,10 @@ format:
 execute:
   warning: false
   message: false
+  freeze: auto
 ---
+
+[← Projects](../index.qmd){.backlink}
 
 ## Overview and Dataset Architecture
 

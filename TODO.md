@@ -1,0 +1,48 @@
+# Personal Website — To-Do & Maintenance Tracker
+
+> Living task list and architectural reference for developing **Ho Chin Wei's Quarto Personal Website** (`https://hochinwei.com`).
+> Excluded from Quarto HTML rendering via `project.render` in `_quarto.yml`.
+
+---
+
+## Site Architecture Quick Reference (For Future Edits)
+
+- **Branch & Deployment:** Published from `master` branch using rendered static output in `docs/` (`output-dir: docs`). Do **not** add `gh-pages` workflows unless intentionally migrating GitHub Pages settings away from `master` `/docs`.
+- **Theme System:** Single editorial theme in `styles.scss` + `assets/site.js` (6 per-page accents via `<body data-page="...">`: gold `index`, blue `about`, claret `cv`, green `blog`, teal `projects`, plum `contact`) + hero lattice animation in `assets/lattice.js`.
+- **Execution & Freeze:**
+  - `projects/bayesian_analysis/Bayesian_simulation_workflow.qmd` (`brms`/Stan) and `projects/padai_tracker/index.qmd` (`ggiraph` 4-wave survey analysis) use `freeze: auto` with cached outputs in `_freeze/`. Avoid unnecessary edits to `Bayesian_simulation_workflow.qmd` unless re-running Stan.
+  - `projects/LinkedIn_games/Tango_analysis_n.qmd` runs live from `LinkedIn_games_data.xlsx` on render.
+- **Privacy Rule:** Never commit `CW_CV_UK_PhD.pdf` (gitignored; contains personal contact details).
+
+---
+
+## Active Tasks
+
+### CV (`CV.qmd`)
+- [ ] Review and update `CV.qmd` content/sections.
+- [ ] Add a redacted public CV PDF at `assets/HoChinWei-CV.pdf` (currently linked by the **Download PDF** button on `CV.qmd`), or update/remove the button link.
+
+### Blog (`blog/`)
+- [ ] Write and publish the first hand-written post in `blog/first-blog/index.qmd`.
+- [ ] Once real posts are ready, set `draft: true` on `blog/example-post/index.qmd` and `blog/template-post/index.qmd` (currently kept live with `draft: false` for reference) or consolidate them into a single draft template.
+
+### Pages & Content Polish
+- [ ] Fix minor missing noun in `about.qmd` under *My research* (*"is an artificial [agent] rather than a person"*).
+- [ ] Optionally add outreach/teaching or personal interests sections to `about.qmd`.
+- [ ] Update page footer year in `_quarto.yml` (`© 2025 Ho Chin Wei` → `© 2026 Ho Chin Wei`) when ready.
+
+### Projects (`projects/`)
+- [ ] Review `projects/padai_tracker/` live layout and card appearance on `/projects/`.
+- [ ] *(Optional repo size optimization)* Trim `projects/padai_tracker/data/padai_tidy_full.csv` (~23.6 MiB) down to only the tables rendered in `index.qmd`, or gitignore the raw Savanta `.xlsx` workbook once ETL changes are finalized.
+
+---
+
+## Completed
+
+- [x] **2026-12-03 — Repository & Architecture Cleanup:**
+  - Audited Git history, branches, and AI-agent commits.
+  - Removed leftover standalone OJS dashboard scaffolding (`projects/padai_tracker/.github/`, `padai_dashboard.csv`, `desktop.ini`, broken UTF-16 `.gitignore`, `_freeze/site_libs/quarto-dashboard/`).
+  - Removed orphaned `docs/` artifacts (`docs/docs/`, `docs/projects/LMEM_vs_CLMM/`, `docs/projects/longitudinal_analysis/`, `docs/blog/template-post/index.qmd`, test HTML files) and redundant `assets/*_old.*` images; untracked `.claude/launch.json`.
+  - Generated `projects/padai_tracker/thumbnail.png`, enabled `freeze: auto`, and wired `padai_tracker` into `projects/index.qmd`.
+  - Restricted `_quarto.yml` `project.render` to `**/*.qmd` so `TODO.md` is never published into `docs/`.
+  - Pruned stale branches (`design-recommendations-...` with 84.6 MiB `.deb` binary, `codex/...`, `redesign`, `origin/main`) and compacted `.git` object storage.
