@@ -1,0 +1,42 @@
+```{=html}
+<div class="home-projects-grid list">
+<% for (const item of items) {
+     const generic = ['code', 'analysis'];
+     let picked = item['card-tag'] || '';
+     if (!picked && item.path && item.path.indexOf('LinkedIn_games') !== -1) {
+       picked = 'Live pipeline';
+     }
+     if (!picked && item.categories && item.categories.length) {
+       const specific = item.categories.find(c => generic.indexOf(String(c).toLowerCase()) === -1);
+       picked = specific || item.categories[0];
+     }
+     const tag = String(picked || 'Project').replace(/-/g, ' ');
+
+     let cta = item['cta-label'] || '';
+     if (!cta && item.path) {
+       if (item.path.indexOf('padai_tracker') !== -1) cta = 'Explore findings';
+       else if (item.path.indexOf('bayesian_analysis') !== -1) cta = 'Inspect workflow';
+       else if (item.path.indexOf('LinkedIn_games') !== -1) cta = 'View pipeline';
+     }
+     if (!cta) cta = 'Explore project';
+%>
+  <article class="project-card" <%= metadataAttrs(item) %>>
+    <div class="project-card-meta">
+      <span class="project-card-tag"><%= tag %></span>
+      <% if (item.date) { %>
+        <span class="project-card-date"><%= item.date %></span>
+      <% } %>
+    </div>
+    <h3 class="project-card-title no-anchor">
+      <a href="<%- item.path %>" class="project-card-link no-external-icon"><%= item.title %></a>
+    </h3>
+    <% if (item.description) {
+         const desc = String(item.description).replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+    %>
+      <div class="project-card-desc"><%= desc %></div>
+    <% } %>
+    <span class="project-card-cta"><%= cta %> <span class="cta-arrow" aria-hidden="true">&rarr;</span></span>
+  </article>
+<% } %>
+</div>
+```

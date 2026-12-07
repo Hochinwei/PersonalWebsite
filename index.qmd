@@ -2,6 +2,28 @@
 pagetitle: "Ho Chin Wei"
 toc: false
 page-layout: full
+listing:
+  - id: recent-writing
+    contents:
+      - "blog/*/index.qmd"
+    sort: "date desc"
+    max-items: 2
+    date-format: "MMM YYYY"
+    template: assets/recent-writing.ejs
+    sort-ui: false
+    filter-ui: false
+  - id: featured-projects
+    contents:
+      - "projects/padai_tracker/index.qmd"
+      - "projects/bayesian_analysis/Bayesian_simulation_workflow.qmd"
+      - "projects/LinkedIn_games/Tango_analysis_n.qmd"
+    max-items: 3
+    max-description-length: 185
+    date-format: "MMM YYYY"
+    template: assets/featured-projects.ejs
+    sort: false
+    sort-ui: false
+    filter-ui: false
 ---
 
 ::::: {#hero}
@@ -38,30 +60,36 @@ Part cognitive experimentalist, part data nerd, part builder.
 ::::
 :::::
 
-::: {.strands}
-::: {}
-## Research
+:::: {.home-showcase}
 
-Find out more about my doctoral thesis on using the social Inhibition of Return (sIOR) paradigm to understand human interaction with artificial agents, some background about myself and my other curiousities.
+::: {.showcase-head}
+[From the desk]{.kicker}
 
-[Learn more about me →](about.qmd)
+## Recent writing & featured work {.unlisted .no-anchor}
 :::
 
-::: {}
-## Blog
+::: {.showcase-block}
+::: {.showcase-bar}
+[Recent writing]{.showcase-label}
 
-My personal takes and notes written by hand (to preserve the lost art of writing without AI). I discuss questions arising from living in an increasingly automated world, alongside many of my other interests.
-
-[Read my blog →](blog/index.qmd)
+[Browse all posts →](blog/index.qmd){.showcase-more .accent-blog}
 :::
 
-::: {}
-## Projects
-
-My (reproducible) projects experimenting with various forms of statistical questions, personal curiosities and fun little software creations using LLMs.
-
-[See my projects →](projects/index.qmd)
+::: {#recent-writing}
 :::
 :::
+
+::: {.showcase-block}
+::: {.showcase-bar}
+[Featured projects & research]{.showcase-label}
+
+[Browse all projects →](projects/index.qmd){.showcase-more .accent-projects}
+:::
+
+::: {#featured-projects}
+:::
+:::
+
+::::
 
 <script src="/assets/lattice.js"></script>

@@ -1,0 +1,34 @@
+```{=html}
+<div class="home-writing-list list">
+<% if (!items || items.length === 0) { %>
+  <p class="showcase-empty">New hand-written essays forthcoming.</p>
+<% } else { %>
+  <% for (const item of items) {
+       const rawTag = item['card-tag'] || (item.categories && item.categories.length ? item.categories[0] : 'Essay');
+       const tag = String(rawTag).replace(/-/g, ' ');
+       const cta = item['cta-label'] || 'Read post';
+  %>
+  <article class="writing-row" <%= metadataAttrs(item) %>>
+    <div class="writing-meta">
+      <div class="writing-meta-left">
+        <span class="writing-tag"><%= tag %></span>
+        <% if (item.date) { %>
+          <span class="writing-dot" aria-hidden="true">&middot;</span>
+          <span class="writing-date"><%= item.date %></span>
+        <% } %>
+      </div>
+      <span class="writing-cta"><%= cta %> <span class="cta-arrow" aria-hidden="true">&rarr;</span></span>
+    </div>
+    <h3 class="writing-title no-anchor">
+      <a href="<%- item.path %>" class="writing-link no-external-icon"><%= item.title %></a>
+    </h3>
+    <% if (item.description) {
+         const desc = String(item.description).replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+    %>
+      <div class="writing-desc"><%= desc %></div>
+    <% } %>
+  </article>
+  <% } %>
+<% } %>
+</div>
+```

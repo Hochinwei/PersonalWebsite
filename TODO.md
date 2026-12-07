@@ -39,6 +39,10 @@
 
 ## Completed
 
+- [x] **2026-12-07 — Homepage Lower Showcase Redesign (`index.qmd`):**
+  - Preserved the landing `#hero` and `assets/lattice.js` canvas while replacing the static 3-column `.strands` signposts with two live Quarto custom EJS listings (`assets/recent-writing.ejs` for top 2 latest blog posts and `assets/featured-projects.ejs` for the 3 featured project cards).
+  - Styled `.home-showcase`, `.writing-row`, and `.project-card` in `styles.scss` using the site's existing palette tokens and eliminated the `#hero` full-bleed horizontal scrollbar via `overflow-x: clip`.
+
 - [x] **2026-12-03 — Repository & Architecture Cleanup:**
   - Audited Git history, branches, and AI-agent commits.
   - Removed leftover standalone OJS dashboard scaffolding (`projects/padai_tracker/.github/`, `padai_dashboard.csv`, `desktop.ini`, broken UTF-16 `.gitignore`, `_freeze/site_libs/quarto-dashboard/`).
