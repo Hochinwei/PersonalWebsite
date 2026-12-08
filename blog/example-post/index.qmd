@@ -11,7 +11,7 @@ author: "Ho Chin Wei"
 # For a normal post you'll usually want a fixed date instead, e.g.
 # date: "2026-08-05" - so the post keeps the date you actually wrote it,
 # even if you re-render the site later.
-date: last-modified
+date: "2026-08-05"
 
 # One or more tags. Because blog/index.qmd's listing sets "categories:
 # unnumbered", these become clickable filter chips on the listing page.
@@ -26,7 +26,8 @@ description: "A commented template showing the correct front matter, heading str
 # folder). If you leave it out, Quarto automatically uses the first
 # image it finds in the post's own content instead.
 
-# image: thumbnail.jpg
+image: thumbnail.webp
+image-alt: "Editorial manuscript sheet illustration with margin rules and posterior density curves."
 
 # Keeps this template out of the public blog listing and RSS feed -
 # Quarto skips anything marked as a draft. Delete this line when you

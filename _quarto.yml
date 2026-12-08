@@ -3,6 +3,8 @@ project:
   output-dir: docs
   render:
     - "**/*.qmd"
+  resources:
+    - "assets/site.js"
 
 website:
   description: "PhD researcher exploring AI's impact on human cognition and behavior"
@@ -41,7 +43,7 @@ format:
     icon: fontawesome
     include-after-body:
       - text: |
-          <script src="/assets/site.js"></script>
+          <script src="/assets/site.js?v=2"></script>
 
 extensions:
   - quarto-ext/fontawesome

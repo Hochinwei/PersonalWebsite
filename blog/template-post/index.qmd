@@ -21,8 +21,8 @@ categories: [authenticity, AI, cognition]
 
 # ── Optional ────────────────────────────────────────────────────────────
 # Thumbnail for the listing. Delete both lines if the post has no image.
-# image: thumbnail.jpg
-# image-alt: "Describe the image for screen readers."
+image: thumbnail.webp
+image-alt: "Editorial illustration of continuous perceptual signal curves passing through an optical prism into a discrete lattice."
 
 # Set to true while writing: the post renders locally but is left out of
 # the listing and the site. Delete the line (or set false) to publish.

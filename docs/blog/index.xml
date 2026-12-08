@@ -10,106 +10,7 @@
 <atom:link href="https://hochinwei.com/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>PhD researcher exploring AI&#39;s impact on human cognition and behavior</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 21 Aug 2026 09:31:19 GMT</lastBuildDate>
-<item>
-  <title>Example Post: Blogging Template</title>
-  <dc:creator>Ho Chin Wei</dc:creator>
-  <link>https://hochinwei.com/blog/example-post/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<!--
-  NOTE TO FUTURE ME: don't write new posts from a blank file. Copy this
-  whole "example-post" folder, rename it (the folder name becomes part
-  of the post's URL, so use something short and readable, e.g.
-  "phd-year-one-reflections"), edit index.qmd inside it, and delete the
-  "draft: true" line above once it's ready to publish. This comment and
-  the rest of this page are template scaffolding - they won't appear on
-  the live site because of "draft: true", and this HTML comment itself
-  never renders at all.
--->
-<p>This page is a working template, not a real post - it exists to show the correct pattern for writing one. Everything below demonstrates something worth copying.</p>
-<section id="heading-structure" class="level2">
-<h2 class="anchored" data-anchor-id="heading-structure">Heading Structure</h2>
-<p>Quarto turns the <code>title:</code> field above into the page’s main heading automatically, so headings inside the post body should start one level down, at <code>##</code> (not <code>#</code> - using <code>#</code> here would create a second, duplicate top-level heading).</p>
-<ul>
-<li><code>##</code> (H2) marks a major section of the post, like this one.</li>
-<li><code>###</code> (H3) marks a subsection within it, like the one directly below.</li>
-</ul>
-<p>Quarto builds the page’s table of contents from these headings, so keeping them in order (H2 before H3, no skipped levels) keeps the TOC sensible.</p>
-<section id="a-subsection-example" class="level3">
-<h3 class="anchored" data-anchor-id="a-subsection-example">A Subsection Example</h3>
-<p>This is what a subsection looks like - one level below the section it belongs to.</p>
-</section>
-</section>
-<section id="code-chunks" class="level2">
-<h2 class="anchored" data-anchor-id="code-chunks">Code Chunks</h2>
-<p>Code chunks use three backticks and curly braces naming the language, e.g.&nbsp;<code>```{r}</code> or <code>```{python}</code>. The <code>#|</code> lines at the top of a chunk are <strong>chunk options</strong> - settings for that one chunk only. Two of the most useful:</p>
-<ul>
-<li><code>echo</code> - whether the code itself is shown on the page (<code>true</code>) or hidden, showing only its output (<code>false</code>).</li>
-<li><code>eval</code> - whether the code actually <em>runs</em> when the site is rendered (<code>true</code>), or is just displayed as text without being executed (<code>false</code>). Useful for showing code that depends on something not guaranteed to be available at render time - a package, an API key, a large dataset - without breaking the build.</li>
-</ul>
-<section id="r-example" class="level3">
-<h3 class="anchored" data-anchor-id="r-example">R example</h3>
-<p>This site’s other R pages (the LinkedIn games and Bayesian analysis projects) both use this same R engine, so this is the more “native” language for this site.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mean</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">8</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">15</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">16</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">23</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">42</span>))</span></code></pre></div></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 18</code></pre>
-</div>
-</div>
-</section>
-<section id="python-example" class="level3">
-<h3 class="anchored" data-anchor-id="python-example">Python example</h3>
-<p>Python chunks work the same way, through the same R-based engine (via a package called <code>reticulate</code> that lets R call out to Python) - as long as the post’s front matter does <em>not</em> add a <code>jupyter: python3</code> line. Setting <code>eval: false</code> here on purpose, just to demonstrate the option; remove it in a real post if you want the code to actually run.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> statistics</span>
-<span id="cb3-2">statistics.mean([<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">8</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">15</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">16</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">23</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">42</span>])</span></code></pre></div></div>
-</div>
-
-
-</section>
-</section>
-
- ]]></description>
-  <category>tutorial</category>
-  <category>template</category>
-  <guid>https://hochinwei.com/blog/example-post/</guid>
-  <pubDate>Fri, 21 Aug 2026 09:31:19 GMT</pubDate>
-</item>
+<lastBuildDate>Mon, 10 Aug 2026 23:00:00 GMT</lastBuildDate>
 <item>
   <title>What we lose when we stop being able to tell</title>
   <dc:creator>Ho Chin Wei</dc:creator>
@@ -240,6 +141,107 @@ Figure&nbsp;1: Figure 1. Stopping distance against speed, from the built-in <cod
   <category>cognition</category>
   <guid>https://hochinwei.com/blog/template-post/</guid>
   <pubDate>Mon, 10 Aug 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://hochinwei.com/blog/template-post/thumbnail.webp" medium="image" type="image/webp"/>
+</item>
+<item>
+  <title>Example Post: Blogging Template</title>
+  <dc:creator>Ho Chin Wei</dc:creator>
+  <link>https://hochinwei.com/blog/example-post/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<!--
+  NOTE TO FUTURE ME: don't write new posts from a blank file. Copy this
+  whole "example-post" folder, rename it (the folder name becomes part
+  of the post's URL, so use something short and readable, e.g.
+  "phd-year-one-reflections"), edit index.qmd inside it, and delete the
+  "draft: true" line above once it's ready to publish. This comment and
+  the rest of this page are template scaffolding - they won't appear on
+  the live site because of "draft: true", and this HTML comment itself
+  never renders at all.
+-->
+<p>This page is a working template, not a real post - it exists to show the correct pattern for writing one. Everything below demonstrates something worth copying.</p>
+<section id="heading-structure" class="level2">
+<h2 class="anchored" data-anchor-id="heading-structure">Heading Structure</h2>
+<p>Quarto turns the <code>title:</code> field above into the page’s main heading automatically, so headings inside the post body should start one level down, at <code>##</code> (not <code>#</code> - using <code>#</code> here would create a second, duplicate top-level heading).</p>
+<ul>
+<li><code>##</code> (H2) marks a major section of the post, like this one.</li>
+<li><code>###</code> (H3) marks a subsection within it, like the one directly below.</li>
+</ul>
+<p>Quarto builds the page’s table of contents from these headings, so keeping them in order (H2 before H3, no skipped levels) keeps the TOC sensible.</p>
+<section id="a-subsection-example" class="level3">
+<h3 class="anchored" data-anchor-id="a-subsection-example">A Subsection Example</h3>
+<p>This is what a subsection looks like - one level below the section it belongs to.</p>
+</section>
+</section>
+<section id="code-chunks" class="level2">
+<h2 class="anchored" data-anchor-id="code-chunks">Code Chunks</h2>
+<p>Code chunks use three backticks and curly braces naming the language, e.g.&nbsp;<code>```{r}</code> or <code>```{python}</code>. The <code>#|</code> lines at the top of a chunk are <strong>chunk options</strong> - settings for that one chunk only. Two of the most useful:</p>
+<ul>
+<li><code>echo</code> - whether the code itself is shown on the page (<code>true</code>) or hidden, showing only its output (<code>false</code>).</li>
+<li><code>eval</code> - whether the code actually <em>runs</em> when the site is rendered (<code>true</code>), or is just displayed as text without being executed (<code>false</code>). Useful for showing code that depends on something not guaranteed to be available at render time - a package, an API key, a large dataset - without breaking the build.</li>
+</ul>
+<section id="r-example" class="level3">
+<h3 class="anchored" data-anchor-id="r-example">R example</h3>
+<p>This site’s other R pages (the LinkedIn games and Bayesian analysis projects) both use this same R engine, so this is the more “native” language for this site.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">15</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">16</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">23</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">42</span>))</span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 18</code></pre>
+</div>
+</div>
+</section>
+<section id="python-example" class="level3">
+<h3 class="anchored" data-anchor-id="python-example">Python example</h3>
+<p>Python chunks work the same way, through the same R-based engine (via a package called <code>reticulate</code> that lets R call out to Python) - as long as the post’s front matter does <em>not</em> add a <code>jupyter: python3</code> line. Setting <code>eval: false</code> here on purpose, just to demonstrate the option; remove it in a real post if you want the code to actually run.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> statistics</span>
+<span id="cb3-2">statistics.mean([<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">15</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">16</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">23</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">42</span>])</span></code></pre></div></div>
+</div>
+
+
+</section>
+</section>
+
+ ]]></description>
+  <category>tutorial</category>
+  <category>template</category>
+  <guid>https://hochinwei.com/blog/example-post/</guid>
+  <pubDate>Tue, 04 Aug 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://hochinwei.com/blog/example-post/thumbnail.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>

@@ -2,8 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
-      "/blog/example-post/index.html",
       "/blog/template-post/index.html",
+      "/blog/example-post/index.html",
       "/projects/padai_tracker/index.html",
       "/projects/bayesian_analysis/Bayesian_simulation_workflow.html",
       "/projects/LinkedIn_games/Tango_analysis_n.html"
@@ -12,8 +12,8 @@
   {
     "listing": "/blog/index.html",
     "items": [
-      "/blog/example-post/index.html",
-      "/blog/template-post/index.html"
+      "/blog/template-post/index.html",
+      "/blog/example-post/index.html"
     ]
   },
   {

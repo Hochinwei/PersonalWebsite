@@ -1,31 +1,77 @@
 ---
 pagetitle: "Blog — Ho Chin Wei"
-description-meta: "Personal blogs about my research in human-robot cognition."
+description-meta: "Personal essays and notes on human–AI cognition, authenticity, and living in an automated world."
 toc: false
+page-layout: full
 
 # blog/_metadata.yml sets these for the posts; the listing page is not a post.
 title-block-banner: false
+title-block-style: none
 freeze: false
 
 listing:
+  id: listing
   # Every post is a folder next to this file with its own index.qmd. The "*/"
-  # is what keeps this page out of its own listing - a bare "." or a recursive
-  # glob would match index.qmd and list the blog inside itself.
+  # keeps this page out of its own listing.
   contents:
     - "*/index.qmd"
   sort: "date desc"
-  type: default
-  fields: [date, title, description, categories]
+  date-format: "MMM D, YYYY"
+  template: ../assets/blog-listing.ejs
   categories: unnumbered
   sort-ui: false
   filter-ui: false
   feed: true
 ---
 
-::: {.pagehead}
-[Writing]{.kicker}
+::::: {.blog-shell}
 
-# Notes & opinions {.unlisted}
+:::: {.blog-top}
+
+::: {.blog-intro}
+<!-- Not a Markdown "#" heading: Quarto lifts any untitled page's first h1 into
+     its title block, which pulls it out of this two-column header. -->
+[Notes & opinions]{.blog-heading role="heading" aria-level="1"}
 
 [To capture some of the 50 billion thoughts zipping through my head every day.]{.lede}
 :::
+
+<!--
+  ON MY DESK · RIGHT NOW
+  Only 3 rows are visible at once; adding a 4th+ row automatically makes the list scrollable.
+  To add or remove an item, duplicate or delete a `::: {.desk-row}` block below.
+  You can swap "Question" for "Reading", "Dataset", "Experiment", etc., and "Open" for "Paper", "In R", etc.
+-->
+::: {.desk-card aria-label="On my desk right now"}
+::: {.desk-head}
+[On my desk · Right now]{.desk-title}
+[]{.desk-count}
+:::
+
+::: {.desk-scroll tabindex="0"}
+::: {.desk-row}
+[Question]{.desk-kind}
+[How does our brain perceive robotic partners in joint action tasks?]{.desk-item}
+[Open]{.desk-tag}
+:::
+
+::: {.desk-row}
+[Question]{.desk-kind}
+[Is recursive self-improvement truly the path towards LLMs becoming AGI?]{.desk-item}
+[Open]{.desk-tag}
+:::
+
+::: {.desk-row}
+[Question]{.desk-kind}
+[What dimension of AI pornography makes it worse or more harmful than regular porn?]{.desk-item}
+[Open]{.desk-tag}
+:::
+:::
+:::
+
+::::
+
+::: {#listing}
+:::
+
+:::::

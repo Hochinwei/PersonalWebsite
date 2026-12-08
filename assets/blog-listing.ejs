@@ -1,0 +1,101 @@
+```{=html}
+<div class="blog-mosaic list">
+<% if (!items || items.length === 0) { %>
+  <p class="blog-empty">New hand-written essays forthcoming.</p>
+<% } else { %>
+  <% for (let idx = 0; idx < items.length; idx++) {
+       const item = items[idx];
+       const isFeatured = (idx === 0);
+
+       let imgSrc = item.image || '';
+       if (imgSrc && !/^(https?:|\/|\.)/.test(imgSrc) && imgSrc.indexOf('/') === -1 && item.path) {
+         const dir = item.path.replace(/\/[^\/]*$/, '');
+         imgSrc = dir ? (dir + '/' + imgSrc) : imgSrc;
+       }
+       const imgAlt = item['image-alt'] || item.title || '';
+
+       let readTime = item['reading-time'] ? String(item['reading-time']).trim() : '';
+       if (readTime && /^\d+$/.test(readTime)) readTime += ' min';
+
+       const cats = Array.isArray(item.categories) ? item.categories : [];
+       const desc = item.description
+         ? String(item.description).replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+         : '';
+
+       if (isFeatured) {
+         const featCta = item['cta-label'] || 'Read essay';
+  %>
+  <article class="blog-entry is-featured<%= imgSrc ? ' has-media' : ' no-media' %>" <%= metadataAttrs(item) %>>
+    <div class="featured-body">
+      <div class="featured-top">
+        <span class="featured-badge">Featured essay</span>
+        <span class="featured-when">
+          <% if (item.date) { %><span class="listing-date"><%= item.date %></span><% } %>
+          <% if (item.date && readTime) { %><span aria-hidden="true"> &middot; </span><% } %>
+          <% if (readTime) { %><span class="listing-reading-time"><%= readTime.replace(/ read$/i, '') %> read</span><% } %>
+        </span>
+      </div>
+
+      <h2 class="featured-title listing-title no-anchor">
+        <a href="<%- item.path %>" class="featured-link no-external-icon"><%= item.title %></a>
+      </h2>
+
+      <% if (desc) { %>
+        <div class="featured-desc listing-description"><%= desc %></div>
+      <% } %>
+
+      <div class="featured-foot">
+        <div class="featured-tags listing-categories">
+          <% for (const c of cats) { %>
+            <span class="featured-tag">#<%= String(c).toUpperCase() %></span>
+          <% } %>
+        </div>
+        <span class="featured-cta"><%= featCta %> <span class="cta-arrow" aria-hidden="true">&rarr;</span></span>
+      </div>
+    </div>
+
+    <% if (imgSrc) { %>
+    <div class="featured-media">
+      <img src="<%- imgSrc %>" alt="<%- imgAlt %>" loading="eager">
+    </div>
+    <% } %>
+  </article>
+  <%   } else {
+         const cardCta = item['cta-label'] || 'Read post';
+         const catLabel = cats.length
+           ? cats.slice(0, 2).map(c => String(c).replace(/-/g, ' ').toUpperCase()).join(' · ')
+           : 'NOTE';
+  %>
+  <article class="blog-entry is-card<%= imgSrc ? ' has-media' : '' %>" <%= metadataAttrs(item) %>>
+    <% if (imgSrc) { %>
+    <div class="blog-card-media">
+      <img src="<%- imgSrc %>" alt="<%- imgAlt %>" loading="lazy">
+    </div>
+    <% } %>
+
+    <div class="blog-card-body">
+      <div class="blog-card-meta">
+        <span class="blog-card-pill listing-categories"><%= catLabel %></span>
+        <span class="blog-card-when">
+          <% if (item.date) { %><span class="listing-date"><%= item.date %></span><% } %>
+          <% if (item.date && readTime) { %><span aria-hidden="true"> &middot; </span><% } %>
+          <% if (readTime) { %><span class="listing-reading-time"><%= readTime %></span><% } %>
+        </span>
+      </div>
+
+      <h3 class="blog-card-title listing-title no-anchor">
+        <a href="<%- item.path %>" class="blog-card-link no-external-icon"><%= item.title %></a>
+      </h3>
+
+      <% if (desc) { %>
+        <div class="blog-card-desc listing-description"><%= desc %></div>
+      <% } %>
+
+      <span class="blog-card-cta"><%= cardCta %> <span class="cta-arrow" aria-hidden="true">&rarr;</span></span>
+    </div>
+  </article>
+  <%   }
+     } %>
+<% } %>
+</div>
+```

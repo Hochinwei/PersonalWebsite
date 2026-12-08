@@ -39,6 +39,9 @@
 
 ## Completed
 
+- [x] **2026-12-07 — Blog Index Remodel (`blog/index.qmd`):**
+  - Remodelled `/blog/` into a full-width editorial layout with the `"Notes & opinions"` intro alongside a 3-row scrollable `"On my desk · Right now"` question ledger, a unified pill category filter + live `List.js` search bar (`assets/site.js`), an auto-featured latest essay dark banner, and a 2-column image/text post grid (`assets/blog-listing.ejs` + `styles.scss`) with palette-matched WebP placeholder thumbnails on existing template posts.
+
 - [x] **2026-12-07 — Homepage Lower Showcase Redesign (`index.qmd`):**
   - Preserved the landing `#hero` and `assets/lattice.js` canvas while replacing the static 3-column `.strands` signposts with two live Quarto custom EJS listings (`assets/recent-writing.ejs` for top 2 latest blog posts and `assets/featured-projects.ejs` for the 3 featured project cards).
   - Styled `.home-showcase`, `.writing-row`, and `.project-card` in `styles.scss` using the site's existing palette tokens and eliminated the `#hero` full-bleed horizontal scrollbar via `overflow-x: clip`.
