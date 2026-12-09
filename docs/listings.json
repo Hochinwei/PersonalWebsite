@@ -12,6 +12,7 @@
   {
     "listing": "/blog/index.html",
     "items": [
+      "/blog/frictionless-intimacy/index.html",
       "/blog/template-post/index.html",
       "/blog/example-post/index.html"
     ]
