@@ -149,12 +149,157 @@
     }
   }
 
+  // Site-wide 2px scroll-progress hairline along the pinned navbar bottom rule
+  function setupNavScrollProgress() {
+    var nav = document.querySelector("#quarto-header .navbar") || document.querySelector(".navbar");
+    if (!nav) return;
+
+    var track = document.createElement("div");
+    track.className = "nav-scroll-track";
+    track.setAttribute("aria-hidden", "true");
+    var fill = document.createElement("div");
+    fill.className = "nav-scroll-fill";
+    track.appendChild(fill);
+    nav.appendChild(track);
+
+    var ticking = false;
+    function syncNavMetricsAndScroll() {
+      ticking = false;
+      var header = document.getElementById("quarto-header") || nav;
+      document.documentElement.style.setProperty("--navbar-h", header.offsetHeight + "px");
+
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 8) {
+        track.classList.remove("is-visible");
+        fill.style.transform = "scaleX(0)";
+        return;
+      }
+      track.classList.add("is-visible");
+      var y = window.scrollY || window.pageYOffset || 0;
+      var ratio = Math.min(1, Math.max(0, y / maxScroll));
+      fill.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+
+    function requestSync() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(syncNavMetricsAndScroll);
+      }
+    }
+
+    window.addEventListener("scroll", requestSync, { passive: true });
+    window.addEventListener("resize", requestSync);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncNavMetricsAndScroll);
+    }
+    syncNavMetricsAndScroll();
+  }
+
+  // About page interactions: sticky jump-bar scroll-spy, Band 2 disclosures, Band 4 tabs
+  function setupAboutPage() {
+    var shell = document.querySelector(".about-shell");
+    if (!shell) return;
+
+    var jumpLinks = Array.prototype.slice.call(shell.querySelectorAll(".about-jump-link[data-spy]"));
+    var sectionIds = jumpLinks.map(function (a) { return a.getAttribute("data-spy"); });
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function setActiveJump(id) {
+      jumpLinks.forEach(function (a) {
+        a.classList.toggle("is-active", a.getAttribute("data-spy") === id);
+      });
+    }
+
+    jumpLinks.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        var id = link.getAttribute("data-spy");
+        var target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        var navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navbar-h")) || 60;
+        var jumpBar = shell.querySelector(".about-jump-bar");
+        var barH = jumpBar ? jumpBar.offsetHeight : 44;
+        var top = target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - navH - barH - 8;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+        setActiveJump(id);
+        if (history.replaceState) history.replaceState(null, "", "#" + id);
+      });
+    });
+
+    var spyTicking = false;
+    function updateScrollSpy() {
+      spyTicking = false;
+      var navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navbar-h")) || 60;
+      var jumpBar = shell.querySelector(".about-jump-bar");
+      var barH = jumpBar ? jumpBar.offsetHeight : 44;
+      var refY = navH + barH + 56;
+      var current = sectionIds[0];
+      sectionIds.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= refY) current = id;
+      });
+      setActiveJump(current);
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!spyTicking) {
+        spyTicking = true;
+        window.requestAnimationFrame(updateScrollSpy);
+      }
+    }, { passive: true });
+    updateScrollSpy();
+
+    // Band 2: Optional click-to-expand disclosure rows
+    shell.querySelectorAll(".about-interest-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetId = btn.getAttribute("aria-controls");
+        var extra = targetId ? document.getElementById(targetId) : null;
+        if (!extra) return;
+        var isOpen = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        extra.hidden = isOpen;
+        var plus = btn.querySelector(".about-interest-plus");
+        if (plus) plus.textContent = isOpen ? "+" : "\u2212";
+      });
+    });
+
+    // Band 4: Zero-jump pill tabs with keyboard arrow navigation
+    var tabs = Array.prototype.slice.call(shell.querySelectorAll(".about-pill-tab[role='tab']"));
+    function activateTab(tab) {
+      var panelId = tab.getAttribute("aria-controls");
+      tabs.forEach(function (t) {
+        var isTarget = t === tab;
+        t.setAttribute("aria-selected", String(isTarget));
+        var pId = t.getAttribute("aria-controls");
+        var p = pId ? document.getElementById(pId) : null;
+        if (p) p.classList.toggle("is-active", isTarget);
+      });
+      if (panelId) {
+        var activePanel = document.getElementById(panelId);
+        if (activePanel) activePanel.classList.add("is-active");
+      }
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () { activateTab(tab); });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var nextIdx = (idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[nextIdx].focus();
+        activateTab(tabs[nextIdx]);
+      });
+    });
+  }
+
   function start() {
     var page = pageKey();
     document.body.setAttribute("data-page", page);
 
     relocateCategories(page);
     setupDeskScroll();
+    setupNavScrollProgress();
+    setupAboutPage();
 
     // Tag each nav item so it can hover in its own colour
     var map = { about: "about", blog: "blog", projects: "projects", cv: "cv", contact: "contact" };

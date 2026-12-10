@@ -1,67 +1,236 @@
 ---
 pagetitle: "About — Ho Chin Wei"
-description-meta: "PhD researcher in psychology at the University of Hull, studying human cognition and artificial intelligence."
-lightbox: true
-toc: true
-toc-location: left
-toc-title: "On this page"
-toc-depth: 2
+description-meta: "PhD researcher in psychology at the University of Hull, studying human–AI and human–robot social cognition and quantitative methods."
+toc: false
+page-layout: full
+title-block-style: none
+anchor-sections: false
 ---
 
-::: {.pagehead}
-[About]{.kicker}
+::::: {.about-shell}
 
-# A researcher who's following the machines. {.unlisted}
+:::: {.about-hero}
+::: {.about-hero-copy}
+[Psychologist by training, quantitative modeller by habit.]{.about-hero-title role="heading" aria-level="1"}
+
+[Investigating human--AI and human--robot social cognition at the University of Hull.]{.about-hero-sub}
+
+I'm Ho Chin Wei, a PhD researcher in Psychology at the [University of Hull](https://www.hull.ac.uk/) funded by the [White Rose Doctoral Training Partnership](https://wrdtp.ac.uk/). Originally from Singapore, I study how human attention, joint action, and sense of agency adapt when we collaborate with artificial agents.
+
+::: {.about-quicklinks}
+[{{< fa solid envelope >}} Email](mailto:c.ho-2023@hull.ac.uk){.action-pill}
+[{{< fa brands linkedin >}} LinkedIn](https://www.linkedin.com/in/hochinwei/){.action-pill}
+[{{< fa brands researchgate >}} ResearchGate](https://www.researchgate.net/profile/Chin-Wei-Ho?ev=hdr_xprf){.action-pill}
+[{{< fa brands github >}} GitHub](https://github.com/Hochinwei){.action-pill}
+[{{< fa brands orcid >}} ORCID](https://orcid.org/my-orcid?orcid=0009-0003-4688-805X){.action-pill}
+[{{< fa brands x-twitter >}} X](https://x.com/HoChinWei_){.action-pill}
+[{{< fa solid file-arrow-down >}} Download CV](assets/HoChinWei-CV.pdf){.action-pill .is-primary}
+:::
 :::
 
-## Who I am
-
-::: {.split}
-::: {}
-I'm a PhD researcher in Psychology at the [University of Hull](https://www.hull.ac.uk/), funded by the [White Rose Doctoral Training Partnership](https://wrdtp.ac.uk/). My work sits at the intersection of human cognition and artificial intelligence --- how our minds adapt, resist and evolve as AI becomes harder to tell apart from reality.
-
-I'm also broadly interested in the wider social and philosophical fallout of an AI-saturated world --- from AI-generated misinformation to what "real" and "fake" even mean anymore. Most of that thinking ends up on the [blog](blog/index.qmd).
-:::
-
+::: {.about-hero-media}
 ::: {.plate}
-![](assets/profile-main.jpg){alt="Ho Chin Wei"}
+![](assets/profile-main.jpg){alt="Ho Chin Wei at the University of Hull"}
+:::
+
+[PhD Researcher · University of Hull (WRDTP)]{.about-portrait-caption}
+:::
+::::
+
+:::: {.about-jump-bar aria-label="About page sections"}
+::: {.about-jump-inner}
+[Primary Research](#primary-research){.about-jump-link .is-active data-spy="primary-research"}
+[Other Interests](#other-interests){.about-jump-link data-spy="other-interests"}
+[Background](#background){.about-jump-link data-spy="background"}
+[Besides Science](#besides-science){.about-jump-link data-spy="besides-science"}
+:::
+::::
+
+:::: {#primary-research .about-band}
+::: {.about-research-split}
+::: {.about-research-core}
+[Doctoral Research · 2025--Present]{.about-eyebrow}
+
+## Joint Action & Social Cognition with Artificial Partners
+
+When two people share a physical task, our minds automatically track what the other person attends to and acts upon. My doctoral research asks whether classic social-cognitive mechanisms, such as **Social Inhibition of Return (sIOR)** and **Social Sense of Agency (sSOA)**, persist when a human collaborates with an AI system or humanoid robot (SoftBank Pepper) rather than another person.
+:::
+
+::: {.about-research-method}
+### Primary Research Method
+
+Controlled behavioural reaction-time paradigms built in **PsychoPy** and **PsychoJS** (run in-lab with touchscreens and embodied robots, and online via Pavlovia), paired with Linear Mixed-Effects Models and Bayesian workflows in **R**.
 :::
 :::
 
-## My research
+::: {.about-band-cta}
+[Explore active projects & reproducible pipelines [→]{.cta-arrow aria-hidden="true"}](projects/index.qmd){.about-section-cta}
+:::
+::::
 
-::: {.cardgrid}
-::: {.tile}
-[PhD · 2025 —]{.tile-kicker}
-[Joint action with an artificial partner]{.tile-title}
+:::: {#other-interests .about-band}
+## Other Interests
 
-Does the social Inhibition of Return (sIOR) effect survive when the other actor in the task is an artificial rather than a person?
+::: {.about-interest-list}
+::: {.about-interest-item}
+```{=html}
+<button type="button" class="about-interest-toggle" aria-expanded="false" aria-controls="interest-extra-1">
+  <span class="about-interest-title">Media &amp; Image Authenticity</span>
+  <span class="about-interest-desc">Investigating how people perceive, evaluate, and judge the ethics of AI-altered imagery and synthetic media (building on MSc research).</span>
+  <span class="about-interest-plus" aria-hidden="true">+</span>
+</button>
+<div id="interest-extra-1" class="about-interest-extra" hidden>
+  Grounded in my MSc dissertation (<em>The Ethics of Seeing</em>, N = 700+), modelling how contextual intent moderates perceived acceptability using multilevel structural equation modelling.
+</div>
+```
 :::
 
-::: {.tile}
-[MSc · 2024 Distinction]{.tile-kicker}
-[The ethics of seeing]{.tile-title}
+::: {.about-interest-item}
+```{=html}
+<button type="button" class="about-interest-toggle" aria-expanded="false" aria-controls="interest-extra-2">
+  <span class="about-interest-title">AI Policy &amp; Research Uptake</span>
+  <span class="about-interest-desc">Mapping how academic AI research translates into UK public policy and governance using scientometric data.</span>
+  <span class="about-interest-plus" aria-hidden="true">+</span>
+</button>
+<div id="interest-extra-2" class="about-interest-extra" hidden>
+  Tracing citation pathways, public attitude trackers, and institutional bottlenecks between empirical behavioural findings and policy white papers.
+</div>
+```
+:::
 
-How people judge the authenticity of AI-altered images, and how context moderates what we find acceptable. 700+ participants; multilevel SEM.
+::: {.about-interest-item}
+```{=html}
+<button type="button" class="about-interest-toggle" aria-expanded="false" aria-controls="interest-extra-3">
+  <span class="about-interest-title">Philosophy of Agency &amp; Public Trust</span>
+  <span class="about-interest-desc">Exploring misinformation, digital social presence, and what "real" versus "artificial" interaction means in an AI-saturated world.</span>
+  <span class="about-interest-plus" aria-hidden="true">+</span>
+</button>
+<div id="interest-extra-3" class="about-interest-extra" hidden>
+  Examining where empirical cognitive psychology meets everyday questions of social authenticity, synthetic companionship, and epistemic trust.
+</div>
+```
 :::
 :::
 
-## Before Hull
+::: {.about-band-cta}
+[Read longer essays on the Blog [→]{.cta-arrow aria-hidden="true"}](blog/index.qmd){.about-section-cta}
+:::
+::::
 
-I completed my BSc in Psychology at Nanyang Technological University in Singapore, where I was twice named an NTU President Research Scholar through the Undergraduate Research Experience on Campus (URECA) programme, leading two independent year-long research projects along the way. My full academic history is on my [CV](CV.qmd).
+:::: {#background .about-band}
+## Background
 
-::: {.logos}
-![](assets/ntu_logo.webp){alt="Nanyang Technological University"}
-![](assets/WhiteRoseLogo.webp){alt="White Rose Doctoral Training Partnership"}
-![](assets/np_logo.webp){alt="Ngee Ann Polytechnic"}
+::: {.about-timeline}
+::: {.about-timeline-step .is-current}
+::: {.about-timeline-node aria-hidden="true"}
 :::
 
-## Where to next
+[2025 -- Present]{.about-timeline-when}
 
-::: {.cardgrid .three}
-[[Blog]{.tile-kicker}[Thoughts, in longer form]{.tile-title}[Ponderings about everything under the sun →]{.tile-note}](blog/index.qmd){.tile}
+### PhD in Psychology
 
-[[Projects]{.tile-kicker}[Reproducible analyses]{.tile-title}[Bayesian workflows and live R pipelines →]{.tile-note}](projects/index.qmd){.tile}
+[University of Hull (WRDTP Funded)]{.about-timeline-org}
 
-[[CV]{.tile-kicker}[My full record]{.tile-title}[Education, publications, funding, skills →]{.tile-note}](CV.qmd){.tile}
+Experimental cognitive psychology investigating human--AI and human--robot joint action.
 :::
+
+::: {.about-timeline-step}
+::: {.about-timeline-node aria-hidden="true"}
+:::
+
+[2024 -- 2025]{.about-timeline-when}
+
+### MSc in Psychology (Distinction)
+
+[University of Hull (WRDTP Funded)]{.about-timeline-org}
+
+Dissertation on visual authenticity and attitudes toward image alterations; multilevel structural equation modelling (700+ participants).
+:::
+
+::: {.about-timeline-step}
+::: {.about-timeline-node aria-hidden="true"}
+:::
+
+[2020 -- 2024]{.about-timeline-when}
+
+### BSc in Psychology
+
+[Nanyang Technological University (Singapore)]{.about-timeline-org}
+
+Presented the NTU President Research Scholar award (URECA). Honours thesis examined internet use variety, social participation, and older adults' well-being using longitudinal ELSA data.
+:::
+:::
+
+::: {.about-band-cta}
+[View full academic history & publications on CV [→]{.cta-arrow aria-hidden="true"}](CV.qmd){.about-section-cta}
+:::
+::::
+
+:::: {#besides-science .about-band}
+## Besides Science
+
+::: {.about-besides-strip}
+```{=html}
+<div class="about-pill-tabs" role="tablist" aria-label="Interests outside science">
+  <button type="button" role="tab" id="besides-tab-lang" class="about-pill-tab" aria-selected="true" aria-controls="besides-panel-lang" data-tab="lang">Languages</button>
+  <button type="button" role="tab" id="besides-tab-fantasy" class="about-pill-tab" aria-selected="false" aria-controls="besides-panel-fantasy" data-tab="fantasy">Fantasy Reading</button>
+  <button type="button" role="tab" id="besides-tab-projects" class="about-pill-tab" aria-selected="false" aria-controls="besides-panel-projects" data-tab="projects">Personal Projects</button>
+</div>
+```
+
+::: {.about-tab-stack}
+::: {#besides-panel-lang .about-tab-panel .is-active role="tabpanel" aria-labelledby="besides-tab-lang"}
+::: {.about-tab-copy}
+### Intermediate Spanish (B1--B2)
+
+Learning intermediate Spanish (B1--B2) alongside native English and Mandarin, focusing on conversational fluency, grammar mechanics, and short-form speaking practice.
+:::
+
+::: {.about-tab-actions}
+[Explora mi aprendizaje de español →](#besides-science){.action-pill .is-primary lang="es"}
+:::
+:::
+
+::: {#besides-panel-fantasy .about-tab-panel role="tabpanel" aria-labelledby="besides-tab-fantasy"}
+::: {.about-tab-copy}
+### Epic & Dark Fantasy Worlds
+
+Deep dives into epic and dark fantasy worlds, from Brandon Sanderson's *The Stormlight Archive* to *Berserk*, alongside psychological thrillers.
+:::
+
+::: {.about-tab-actions}
+[Follow my reading on Goodreads ↗](https://www.goodreads.com/user/show/74136352-chin-wei-ho){.action-pill .is-primary}
+:::
+:::
+
+::: {#besides-panel-projects .about-tab-panel role="tabpanel" aria-labelledby="besides-tab-projects"}
+::: {.about-tab-copy}
+### Blogging & Side Projects
+
+Building side projects with software, exploring new AI tools, and penning down my thoughts on any phenomenon of interest to me.
+:::
+
+::: {.about-tab-actions}
+[Read the Blog →](blog/index.qmd){.action-pill .is-primary}
+[Explore Personal Projects →](projects/index.qmd){.action-pill}
+:::
+:::
+:::
+:::
+::::
+
+:::: {.about-connect}
+[Interested in joint action, HRI, or quantitative methods? Let's connect.]{.about-connect-prompt}
+
+::: {.about-connect-links}
+[{{< fa solid envelope >}} Email](mailto:c.ho-2023@hull.ac.uk){.action-pill}
+[{{< fa brands linkedin >}} LinkedIn](https://www.linkedin.com/in/hochinwei/){.action-pill}
+[{{< fa brands researchgate >}} ResearchGate](https://www.researchgate.net/profile/Chin-Wei-Ho?ev=hdr_xprf){.action-pill}
+[{{< fa brands github >}} GitHub](https://github.com/Hochinwei){.action-pill}
+[{{< fa brands orcid >}} ORCID](https://orcid.org/my-orcid?orcid=0009-0003-4688-805X){.action-pill}
+[{{< fa brands x-twitter >}} X](https://x.com/HoChinWei_){.action-pill}
+[{{< fa solid file-arrow-down >}} Download CV](assets/HoChinWei-CV.pdf){.action-pill .is-primary}
+:::
+::::
+
+:::::

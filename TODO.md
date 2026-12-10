@@ -27,8 +27,6 @@
 - [ ] Once real posts are ready, set `draft: true` on `blog/example-post/index.qmd` and `blog/template-post/index.qmd` (currently kept live with `draft: false` for reference) or consolidate them into a single draft template.
 
 ### Pages & Content Polish
-- [ ] Fix minor missing noun in `about.qmd` under *My research* (*"is an artificial [agent] rather than a person"*).
-- [ ] Optionally add outreach/teaching or personal interests sections to `about.qmd`.
 - [ ] Update page footer year in `_quarto.yml` (`© 2025 Ho Chin Wei` → `© 2026 Ho Chin Wei`) when ready.
 
 ### Projects (`projects/`)
@@ -38,6 +36,10 @@
 ---
 
 ## Completed
+
+- [x] **2026-12-10 — About Page Restructure & Site-Wide Scroll Hairline (`about.qmd`, `styles.scss`, `assets/site.js`):**
+  - Rebuilt `/about` into the 6-band editorial architecture (Hero bio + portrait caption + `index.qmd`-matched quick links + sticky scroll-spy jump bar, Primary Research asymmetric split, Other Interests expandable index, Background 3-step timeline, Besides Science zero-jump pill tabs with per-tab CTAs, and Closing Connect block).
+  - Added a site-wide `2px` scroll-progress hairline along the pinned `.navbar` bottom rule in `styles.scss` and `assets/site.js`, inheriting each page's `--accent` token and respecting `prefers-reduced-motion`.
 
 - [x] **2026-12-07 — Blog Index Remodel (`blog/index.qmd`):**
   - Remodelled `/blog/` into a full-width editorial layout with the `"Notes & opinions"` intro alongside a 3-row scrollable `"On my desk · Right now"` question ledger, a unified pill category filter + live `List.js` search bar (`assets/site.js`), an auto-featured latest essay dark banner, and a 2-column image/text post grid (`assets/blog-listing.ejs` + `styles.scss`) with palette-matched WebP placeholder thumbnails on existing template posts.
